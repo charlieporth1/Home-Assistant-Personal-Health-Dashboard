@@ -1,0 +1,23 @@
+Can you make a custom dashboard for home assistant?
+Make it in this dir.
+I also want you to write a README.md and a AI-Changelog.md in this dir
+you should deploy on max-ubuntu-server to test
+Prompt me for max-ubuntu-servers creds if you don't have them
+max-ubuntu-server is accable via tailscale
+I want this dashboard to connect and display the following home assistant plugins:
+Feelfit
+Google Health
+Eight sleep
+Sleep cimmate
+
+
+
+# Secondary
+
+fix the tab freezing issue.
+
+pubish git resullts and comments  
+
+## 
+# agy   --dangerously-skip-permissions
+agy --conversation=815181b7-6d32-4e87-860d-f55a3a4f24f2

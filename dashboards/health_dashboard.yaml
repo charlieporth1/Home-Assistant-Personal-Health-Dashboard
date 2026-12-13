@@ -1,0 +1,239 @@
+title: Health
+views:
+  - title: Overview
+    path: overview
+    icon: mdi:heart-pulse
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        column_span: 2
+        cards:
+          - type: custom:health-overview-card
+            title: Health & Sleep Command Center
+            step_goal: 10000
+            entities:
+              weight_feelfit: sensor.charlieporth1_weight
+              body_score: sensor.charlieporth1_score
+              bodyfat: sensor.charlieporth1_bodyfat
+              steps: sensor.charles_steps
+              rhr: sensor.charles_resting_heart_rate
+              hrv: sensor.charles_heart_rate_variability
+              spo2: sensor.charles_oxygen_saturation
+              time_asleep: sensor.charles_time_asleep
+              bed_climate: climate.charles_s_eight_sleep_side_climate
+              bed_temp: sensor.charles_s_eight_sleep_side_bed_temperature
+              bed_presence: binary_sensor.charles_s_eight_sleep_side_bed_presence
+              sleep_climate_switch: switch.sleep_climate_charles_night_program
+              sleep_climate_phase: sensor.sleep_climate_charles_phase
+              sleep_climate_plan: sensor.sleep_climate_charles_tonight_s_plan
+
+      - type: grid
+        cards:
+          - type: custom:health-sleep-climate-card
+            title: Sleep Climate AI Program
+            entities:
+              night_program: switch.sleep_climate_charles_night_program
+              phase: sensor.sleep_climate_charles_phase
+              plan: sensor.sleep_climate_charles_tonight_s_plan
+              program_ends: sensor.sleep_climate_charles_program_ends
+
+          - type: custom:health-google-health-card
+            title: Google Health
+            step_goal: 10000
+            entities:
+              steps: sensor.charles_steps
+              distance: sensor.charles_distance
+              active_calories: sensor.charles_active_calories
+              total_calories: sensor.charles_total_calories
+              active_zone_minutes: sensor.charles_active_zone_minutes
+              floors: sensor.charles_floors
+              light_activity: sensor.charles_light_activity
+              moderate_activity: sensor.charles_moderate_activity
+              vigorous_activity: sensor.charles_vigorous_activity
+              rhr: sensor.charles_resting_heart_rate
+              hrv: sensor.charles_heart_rate_variability
+              spo2: sensor.charles_oxygen_saturation
+              resp_rate: sensor.charles_respiratory_rate
+              time_asleep: sensor.charles_time_asleep
+              deep_sleep: sensor.charles_deep_sleep
+              rem_sleep: sensor.charles_rem_sleep
+              light_sleep: sensor.charles_light_sleep
+              time_awake: sensor.charles_time_awake
+              time_in_bed: sensor.charles_time_in_bed
+              sleep_start: sensor.charles_sleep_start_time
+              sleep_end: sensor.charles_sleep_end_time
+              calories_consumed: sensor.charles_calories_consumed
+              protein: sensor.charles_protein
+              carbs: sensor.charles_total_carbohydrates
+              fat: sensor.charles_total_fat
+              water: sensor.charles_water_intake
+              last_sync: sensor.mobiletrack_last_sync_time
+
+      - type: grid
+        cards:
+          - type: custom:health-eight-sleep-card
+            title: Eight Sleep Pod
+            hub:
+              online: binary_sensor.master_bedroom_charlieporth1_gmail_com_eight_sleep_hub_online
+              has_water: binary_sensor.master_bedroom_charlieporth1_gmail_com_eight_sleep_hub_has_water
+              is_priming: binary_sensor.master_bedroom_charlieporth1_gmail_com_eight_sleep_hub_is_priming
+              room_temp: sensor.charlieporth1_gmail_com_s_eight_sleep_room_temperature
+              power: sensor.eight_sleep_current_consumption
+            sides:
+              - name: Charles
+                climate: climate.charles_s_eight_sleep_side_climate
+                bed_temp: sensor.charles_s_eight_sleep_side_bed_temperature
+                target_temp: sensor.charles_s_eight_sleep_side_target_temperature
+                presence: binary_sensor.charles_s_eight_sleep_side_bed_presence
+                autopilot: binary_sensor.master_bedroom_charles_s_eight_sleep_side_autopilot_active
+                fitness: sensor.charles_s_eight_sleep_side_sleep_fitness_score
+                quality: sensor.charles_s_eight_sleep_side_sleep_quality_score
+                hr: sensor.charles_s_eight_sleep_side_heart_rate
+                hrv: sensor.charles_s_eight_sleep_side_hrv
+                breath: sensor.charles_s_eight_sleep_side_breath_rate
+                stage: sensor.charles_s_eight_sleep_side_sleep_stage
+                time_slept: sensor.charles_s_eight_sleep_side_time_slept
+                alarm_switch: switch.charles_s_eight_sleep_side_next_alarm
+                next_alarm: sensor.charles_s_eight_sleep_side_next_alarm
+                alarm_snooze: button.master_bedroom_charles_s_eight_sleep_side_alarm_snooze
+                alarm_dismiss: button.master_bedroom_charles_s_eight_sleep_side_alarm_dismiss
+              - name: Kimberly
+                climate: climate.kimberly_s_eight_sleep_side_climate
+                bed_temp: sensor.kimberly_s_eight_sleep_side_bed_temperature
+                target_temp: sensor.kimberly_s_eight_sleep_side_target_temperature
+                presence: binary_sensor.kimberly_s_eight_sleep_side_bed_presence
+                autopilot: binary_sensor.master_bedroom_kimberly_s_eight_sleep_side_autopilot_active
+                fitness: sensor.kimberly_s_eight_sleep_side_sleep_fitness_score
+                quality: sensor.kimberly_s_eight_sleep_side_sleep_quality_score
+                hr: sensor.kimberly_s_eight_sleep_side_heart_rate
+                hrv: sensor.kimberly_s_eight_sleep_side_hrv
+                breath: sensor.kimberly_s_eight_sleep_side_breath_rate
+                stage: sensor.kimberly_s_eight_sleep_side_sleep_stage
+                time_slept: sensor.kimberly_s_eight_sleep_side_time_slept
+                alarm_switch: switch.kimberly_s_eight_sleep_side_next_alarm
+                next_alarm: sensor.kimberly_s_eight_sleep_side_next_alarm
+                alarm_snooze: button.master_bedroom_kimberly_s_eight_sleep_side_alarm_snooze
+                alarm_dismiss: button.master_bedroom_kimberly_s_eight_sleep_side_alarm_dismiss
+
+          - type: custom:health-feelfit-card
+            title: Feelfit Body Composition
+            show_measurements_default: false
+            history_days: 14
+
+  - title: Sleep & Climate
+    path: sleep
+    icon: mdi:weather-night
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: custom:health-sleep-climate-card
+            title: Sleep Climate AI Program
+          - type: history-graph
+            title: Bed & Room Temperature (24h)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.charles_s_eight_sleep_side_bed_temperature
+                name: Charles Bed
+              - entity: sensor.kimberly_s_eight_sleep_side_bed_temperature
+                name: Kimberly Bed
+              - entity: sensor.charlieporth1_gmail_com_s_eight_sleep_room_temperature
+                name: Bedroom
+
+      - type: grid
+        cards:
+          - type: custom:health-eight-sleep-card
+            title: Eight Sleep Pod Controls
+          - type: entities
+            title: Eight Sleep Diagnostics & Insights
+            show_header_toggle: false
+            entities:
+              - entity: sensor.master_bedroom_charles_s_eight_sleep_side_chronotype
+                name: Chronotype
+              - entity: sensor.master_bedroom_charles_s_eight_sleep_side_recommended_bedtime
+                name: Recommended Bedtime
+              - entity: sensor.master_bedroom_charles_s_eight_sleep_side_daily_sleep_debt
+                name: Daily Sleep Debt
+              - entity: sensor.master_bedroom_charles_s_eight_sleep_side_snore_percent
+                name: Snore %
+              - entity: sensor.charlieporth1_gmail_com_s_eight_sleep_last_prime
+                name: Hub Last Prime
+              - entity: sensor.eight_sleep_today_s_consumption
+                name: Today's Energy Use
+
+  - title: Body & Feelfit
+    path: body
+    icon: mdi:scale-bathroom
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: custom:health-feelfit-card
+            title: Feelfit Body Composition
+            show_measurements_default: true
+            history_days: 30
+
+      - type: grid
+        cards:
+          - type: history-graph
+            title: Weight Trend (14 Days)
+            hours_to_show: 336
+            entities:
+              - entity: sensor.charlieporth1_weight
+                name: Feelfit Weight (kg)
+              - entity: sensor.charles_weight
+                name: Google Health Weight (lb)
+          - type: history-graph
+            title: Body Fat & Muscle % (14 Days)
+            hours_to_show: 336
+            entities:
+              - entity: sensor.charlieporth1_bodyfat
+                name: Body Fat %
+              - entity: sensor.charlieporth1_muscle
+                name: Muscle %
+              - entity: sensor.charlieporth1_hydration
+                name: Hydration %
+
+  - title: Activity & Vitals
+    path: activity
+    icon: mdi:run-fast
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: custom:health-google-health-card
+            title: Google Health Daily Summary
+            step_goal: 10000
+
+      - type: grid
+        cards:
+          - type: history-graph
+            title: Resting HR & HRV (7 Days)
+            hours_to_show: 168
+            entities:
+              - entity: sensor.charles_resting_heart_rate
+                name: Resting HR (bpm)
+              - entity: sensor.charles_heart_rate_variability
+                name: HRV (ms)
+          - type: history-graph
+            title: Steps & Active Calories (7 Days)
+            hours_to_show: 168
+            entities:
+              - entity: sensor.charles_steps
+                name: Steps
+              - entity: sensor.charles_active_calories
+                name: Active Calories
+          - type: history-graph
+            title: Sleep Duration Breakdown (7 Days)
+            hours_to_show: 168
+            entities:
+              - entity: sensor.charles_time_asleep
+                name: Time Asleep
+              - entity: sensor.charles_deep_sleep
+                name: Deep Sleep
+              - entity: sensor.charles_rem_sleep
+                name: REM Sleep
